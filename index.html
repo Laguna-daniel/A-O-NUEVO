@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080a12" />
+  <meta name="description" content="Un espacio para agradecer los recuerdos, las personas y los momentos que hicieron especial este 2026." />
+  <title>Un año, muchos recuerdos · 2026</title>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-recuerdos">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="grain"></div>
+  <div class="sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
+
+  <!-- ACCESO -->
+  <main id="login-screen" class="login-shell">
+    <div class="login-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span> UNA PEQUEÑA PAUSA EN EL TIEMPO <span class="eyebrow-line"></span></div>
+      <div class="year-mark">20<span>26</span></div>
+      <p class="overline">UN AÑO, MUCHOS RECUERDOS</p>
+      <h1>Hay personas que<br><em>hacen especial</em> el camino.</h1>
+      <p class="login-copy">Este espacio guarda un pequeño agradecimiento para quienes hicieron parte de mi año. Busca tu nombre y entra a descubrirlo.</p>
+
+      <form id="login-form">
+        <div class="input-group">
+          <label for="user-select">Este espacio es para…</label>
+          <div class="field-wrap">
+            <span class="field-icon">✳</span>
+            <select id="user-select" required>
+              <option value="" disabled selected>Selecciona tu nombre</option>
+              <option value="mariana">Mariana</option>
+              <option value="kevin_leyva">Kevin Leyva</option>
+              <option value="kevin">Kevin</option>
+              <option value="michell">Michell</option>
+              <option value="sofia">Sofía</option>
+            </select>
+            <span class="field-chevron">⌄</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="keyword-input">Tu palabra clave</label>
+          <div class="field-wrap">
+            <span class="field-icon">⌑</span>
+            <input type="password" id="keyword-input" placeholder="Escribe tu clave secreta" required autocomplete="current-password" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" data-shimmer>
+          <span>Entrar a mi espacio</span><span class="button-arrow">↗</span>
+        </button>
+        <p id="error-msg" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="login-foot"><span>HECHO CON GRATITUD</span><span>ARMENIA · COLOMBIA</span></div>
+    </div>
+    <p class="outside-note">Algunas personas convierten un año cualquiera en uno inolvidable.</p>
+  </main>
+
+  <!-- ESPACIO PERSONAL -->
+  <main id="profile-screen" class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Inicio"><span class="brand-symbol">✳</span> recuerdos<span class="brand-dot">.</span></a>
+      <span class="topbar-note">EDICIÓN PERSONAL <i></i> 2026</span>
+      <button class="btn-logout" type="button" onclick="logout()">Salir <span>↗</span></button>
+    </header>
+
+    <section class="profile-hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> UN LUGAR HECHO PARA TI</div>
+        <span class="badge" id="user-badge">Especial</span>
+        <h2 id="user-title">¡Gracias!</h2>
+        <p id="user-message"></p>
+        <div class="hero-signature"><span class="signature-star">✳</span><span>Gracias por ser parte de la historia.</span></div>
+      </div>
+
+      <div class="model-stage reveal">
+        <div class="stage-orbit orbit-one"></div>
+        <div class="stage-orbit orbit-two"></div>
+        <span class="stage-caption">UN RECUERDO EN 3 DIMENSIONES</span>
+        <div class="model-container">
+          <model-viewer id="user-model" src="" alt="Modelo 3D personalizado" auto-rotate camera-controls rotation-per-second="22deg" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" loading="eager">
+            <div slot="progress-bar" class="model-progress"><span></span></div>
+          </model-viewer>
+        </div>
+        <span class="stage-hint">PUEDES GIRARLO Y EXPLORARLO</span>
+      </div>
+    </section>
+
+    <section class="favorites-section content-section reveal">
+      <div class="section-heading">
+        <div><span class="section-kicker">PEQUEÑOS GRANDES MOMENTOS</span><h3>Siete cosas que <em>me encantan</em></h3></div>
+        <span class="section-index">01 <i>/</i> 03</span>
+      </div>
+      <ul class="favorites-grid" id="user-favorites"></ul>
+    </section>
+
+    <section class="gallery-section content-section reveal">
+      <div class="section-heading">
+        <div><span class="section-kicker">INSTANTÁNEAS DEL AÑO</span><h3>Momentos que <em>se quedan</em></h3></div>
+        <span class="section-index">02 <i>/</i> 03</span>
+      </div>
+      <button type="button" class="btn-toggle-gallery" id="toggle-gallery-btn" aria-expanded="false" aria-controls="gallery-wrapper">
+        <span class="gallery-button-icon">▧</span><span id="gallery-button-label">Abrir nuestra galería</span><span class="gallery-arrow" id="gallery-arrow">＋</span>
+      </button>
+      <div class="gallery-wrapper" id="gallery-wrapper">
+        <div class="gallery-grid" id="user-gallery"></div>
+      </div>
+    </section>
+
+    <footer class="profile-footer reveal">
+      <div class="footer-note"><span class="section-kicker">Y AHORA…</span><p>Que lo bonito de este año<br>sea el comienzo de algo aún mejor.</p></div>
+      <div class="year-action">
+        <span class="year-action-label">UN NUEVO CAPÍTULO NOS ESPERA</span>
+        <button type="button" id="year-transition-btn" class="btn-year" aria-label="Pasar de 2026 a 2027">
+          <span class="year-old">2026 <i>→</i></span><span class="year-new">2027 <i>✦</i></span>
+        </button>
+      </div>
+      <div class="footer-bottom"><span>CON CARIÑO, PARA TI.</span><span>© 2026 · TODOS LOS RECUERDOS</span></div>
+    </footer>
+  </main>
+
+  <!-- PANTALLA FINAL -->
+  <main id="screen-2027" class="final-shell">
+    <div class="final-topline"><span class="brand"><span class="brand-symbol">✳</span> recuerdos<span class="brand-dot">.</span></span><span>UNA NUEVA PÁGINA COMIENZA</span></div>
+    <section class="card-2027">
+      <div class="final-decoration">✳</div>
+      <span class="badge badge-2027">BIENVENIDO, 2027</span>
+      <p class="final-overline">LO MEJOR DE ESTE AÑO FUE COMPARTIRLO</p>
+
+      <!-- CÁMARA -->
+      <section class="camera-panel" aria-labelledby="camera-title">
+        <div class="camera-heading">
+          <span class="camera-icon">⌁</span>
+          <div>
+            <h3 id="camera-title">Un último recuerdo juntos</h3>
+            <p>Si quieren, tomen una foto para guardar este momento.</p>
+          </div>
+        </div>
+        <div class="camera-frame" id="camera-frame">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <img id="camera-preview" alt="Vista previa de la fotografía tomada" />
+          <div class="camera-placeholder" id="camera-placeholder">
+            <span>✦</span>
+            <p>La cámara aparecerá aquí</p>
+          </div>
+        </div>
+        <canvas id="camera-canvas" hidden></canvas>
+        <p class="camera-status" id="camera-status" role="status" aria-live="polite">La cámara solo se activa cuando pulses el botón.</p>
+        <div class="camera-actions">
+          <button type="button" class="btn-camera btn-camera-main" id="start-camera-btn">Activar cámara</button>
+          <button type="button" class="btn-camera" id="capture-photo-btn" disabled>Tomar foto</button>
+          <button type="button" class="btn-camera" id="retake-photo-btn" hidden>Repetir</button>
+          <button type="button" class="btn-camera btn-camera-use" id="use-photo-btn" hidden>Usar esta foto</button>
+        </div>
+      </section>
+
+      <div class="hero-photo-container"><img id="final-photo" src="" alt="Un recuerdo especial" /></div>
+      <h2 id="final-title">Gracias por este 2026.</h2>
+      <p id="final-message">Gracias por cada momento compartido. Que el nuevo año llegue lleno de oportunidades, aprendizajes y motivos para sonreír.</p>
+      <div class="final-divider"><span>✦</span></div>
+      <p class="final-wish">Por todo lo vivido. Por todo lo que viene.</p>
+      <button type="button" class="btn-back" onclick="volverAlPerfil()">↶ <span>Volver a mi espacio</span></button>
+    </section>
+    <p class="final-footnote">QUE NUNCA FALTEN RAZONES PARA AGRADECER.</p>
+  </main>
+
+  <div id="flash-overlay" aria-hidden="true"></div>
+
+  <!-- VISOR DE FOTOGRAFÍAS -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+    <button type="button" class="lightbox-close" aria-label="Cerrar fotografía" onclick="cerrarLightbox()">×</button>
+    <span class="lightbox-label">UN RECUERDO PARA GUARDAR</span>
+    <img id="lightbox-img" src="" alt="Fotografía ampliada" />
+    <span class="lightbox-hint">PULSA ESC O TOCA FUERA DE LA FOTO PARA CERRAR</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
