@@ -1,7 +1,6 @@
 // =========================================================
 // CONFIGURACIÓN DE PERSONAS
-// Rutas reales: images/recuerdo1.jpeg, recuerdo2.jpeg, recuerdo3.jpeg
-// Modelos: models/*.glb
+// Rutas reales: images/recuerdo1.jpeg..3.jpeg, models/*.glb
 // =========================================================
 
 const usuarios = {
@@ -58,7 +57,7 @@ const usuarios = {
     finalPhoto: "images/recuerdo2.jpeg",
     finalMessage: "Kevin, gracias por hacer parte de este año. Que el 2027 llegue con nuevos proyectos, éxitos, aprendizajes y muchas experiencias buenas para recordar.",
     models: [
-      "models/batman__multiversus.glb",
+      "models/batman.glb",
       "models/2026_yamaha_yz450f.glb",
       "models/kawasaki_kx_1991.glb",
       "models/yamaha_dt_125_repainted.glb",
@@ -238,6 +237,7 @@ let carouselRAF = null;
 let carouselDragging = false;
 let carouselLastX = 0;
 let carouselRadius = 320;
+let carouselResumeT = null;
 
 // =========================================================
 // COLOR PERSONALIZADO
@@ -852,12 +852,10 @@ usePhotoBtn.addEventListener("click", useCapturedPhoto);
 felizAnoBtn.addEventListener("click", () => {
   if (!usuarioActual) return;
 
-  // Destello inicial
   newyearFlash.classList.remove("fire");
   void newyearFlash.offsetWidth;
   newyearFlash.classList.add("fire");
 
-  // Esperar un poco al destello y abrir
   setTimeout(() => {
     buildCarousel();
     newyearScene.classList.add("open");
@@ -872,7 +870,6 @@ function buildCarousel() {
 
   const fotos = [...usuarioActual.gallery];
 
-  // Añadir la foto de la cámara (si existe) al final
   if (capturedPhoto) {
     fotos.push({
       src: capturedPhoto,
@@ -881,7 +878,6 @@ function buildCarousel() {
     });
   }
 
-  // Normalizar: si las fotos de galería son strings, convertirlas
   const items = fotos.map((f, i) => {
     if (typeof f === "string") {
       return { src: f, label: `Recuerdo ${i + 1}`, isCamera: false };
@@ -919,8 +915,6 @@ function buildCarousel() {
       el.appendChild(badge);
     }
 
-    // Click: si es la foto de la cámara → presentación final
-    // Si es otra → lightbox
     el.addEventListener("click", (e) => {
       e.stopPropagation();
       if (item.isCamera) {
@@ -934,7 +928,6 @@ function buildCarousel() {
     carouselItems.push({ el, data: item });
   });
 
-  // Posicionar ángulo para que la primera foto mire al frente
   carouselAngle = 0;
   carouselTargetAngle = 0;
   carouselAutoRotate = true;
@@ -943,7 +936,6 @@ function buildCarousel() {
     ? "Gira el recuerdo, arrástralo y toca la foto de la cámara para una sorpresa."
     : "Gira el recuerdo, arrástralo y tócalo para verlo en grande.";
 
-  // Iniciar animación
   if (carouselRAF) cancelAnimationFrame(carouselRAF);
   animateCarousel();
 }
@@ -953,42 +945,32 @@ function calcularRadio(total) {
   const isMobile = window.innerWidth <= 520;
   const itemW = isMobile ? (window.innerWidth <= 360 ? 130 : 150) : 220;
 
-  // Radio aproximado para que las fotos no se solapen mucho
   const radius = Math.max(180, Math.round(itemW / (2 * Math.tan(Math.PI / Math.max(total, 1))) + 20));
-  // Ajustar al tamaño del escenario
   return Math.min(radius, Math.round(stage.width / 2 + 40));
 }
 
 function animateCarousel() {
   if (!newyearScene.classList.contains("open")) return;
 
-  // Auto-rotación lenta
   if (carouselAutoRotate && !carouselDragging) {
     carouselTargetAngle += 0.25;
   }
 
-  // Suavizado
   carouselAngle += (carouselTargetAngle - carouselAngle) * 0.12;
 
-  // Aplicar
   carouselRing.style.transform = `rotateY(${carouselAngle}deg)`;
 
-  // Ajustar opacidad/escala por profundidad
   const total = carouselItems.length;
   if (total > 0) {
     carouselItems.forEach((obj, i) => {
       const baseAngle = i * (360 / total);
       const worldAngle = (baseAngle + carouselAngle) % 360;
       const rad = worldAngle * Math.PI / 180;
-      const z = Math.cos(rad); // 1 al frente, -1 atrás
+      const z = Math.cos(rad);
 
-      // Escala y opacidad según profundidad
-      const scale = 0.75 + (z + 1) * 0.2;
       const opacity = 0.5 + (z + 1) * 0.25;
       obj.el.style.filter = `brightness(${0.75 + (z + 1) * 0.15})`;
       obj.el.style.opacity = opacity;
-      // El transform de cada item ya tiene rotateY + translateZ, pero podemos añadir scale
-      // Para evitar romper la posición, usamos scale en un wrapper: mejor no tocarlo.
     });
   }
 
@@ -999,7 +981,6 @@ function animateCarousel() {
 // INTERACCIÓN DEL CARRUSEL
 // =========================================================
 
-// Arrastre con puntero
 carouselStage.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".carousel-nav")) return;
   carouselDragging = true;
@@ -1015,11 +996,10 @@ carouselStage.addEventListener("pointermove", (e) => {
   carouselTargetAngle += dx * 0.4;
 });
 
-carouselStage.addEventListener("pointerup", (e) => {
+carouselStage.addEventListener("pointerup", () => {
   carouselDragging = false;
-  // Reanudar auto-rotación tras un momento
-  clearTimeout(carousel._resumeT);
-  carousel._resumeT = setTimeout(() => {
+  clearTimeout(carouselResumeT);
+  carouselResumeT = setTimeout(() => {
     carouselAutoRotate = true;
   }, 2500);
 });
@@ -1028,14 +1008,13 @@ carouselStage.addEventListener("pointercancel", () => {
   carouselDragging = false;
 });
 
-// Flechas
 carouselPrev.addEventListener("click", () => {
   const total = carouselItems.length;
   if (!total) return;
   carouselAutoRotate = false;
   carouselTargetAngle += 360 / total;
-  clearTimeout(carousel._resumeT);
-  carousel._resumeT = setTimeout(() => { carouselAutoRotate = true; }, 3000);
+  clearTimeout(carouselResumeT);
+  carouselResumeT = setTimeout(() => { carouselAutoRotate = true; }, 3000);
 });
 
 carouselNext.addEventListener("click", () => {
@@ -1043,22 +1022,20 @@ carouselNext.addEventListener("click", () => {
   if (!total) return;
   carouselAutoRotate = false;
   carouselTargetAngle -= 360 / total;
-  clearTimeout(carousel._resumeT);
-  carousel._resumeT = setTimeout(() => { carouselAutoRotate = true; }, 3000);
+  clearTimeout(carouselResumeT);
+  carouselResumeT = setTimeout(() => { carouselAutoRotate = true; }, 3000);
 });
 
-// Rueda del ratón / gesto
 carouselStage.addEventListener("wheel", (e) => {
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
     e.preventDefault();
     carouselAutoRotate = false;
     carouselTargetAngle += e.deltaX * 0.3;
-    clearTimeout(carousel._resumeT);
-    carousel._resumeT = setTimeout(() => { carouselAutoRotate = true; }, 3000);
+    clearTimeout(carouselResumeT);
+    carouselResumeT = setTimeout(() => { carouselAutoRotate = true; }, 3000);
   }
 }, { passive: false });
 
-// Teclado
 document.addEventListener("keydown", (e) => {
   if (!newyearScene.classList.contains("open")) return;
   if (finaleOverlay.classList.contains("open")) {
@@ -1076,7 +1053,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") cerrarEscenaNewyear();
 });
 
-// Salir de la escena
 leaveNewyearBtn.addEventListener("click", cerrarEscenaNewyear);
 
 function cerrarEscenaNewyear() {
@@ -1087,7 +1063,6 @@ function cerrarEscenaNewyear() {
   carouselRAF = null;
 }
 
-// Recalcular radio al redimensionar
 window.addEventListener("resize", () => {
   if (!newyearScene.classList.contains("open")) return;
   const total = carouselItems.length;
@@ -1112,14 +1087,12 @@ const FINALE_MESSAGES = [
 ];
 
 function abrirPresentacionFinal() {
-  // Elegir mensaje (aleatorio, pero siempre bonito)
   const msg = FINALE_MESSAGES[Math.floor(Math.random() * FINALE_MESSAGES.length)];
   finaleMessage.textContent = msg;
 
   finaleOverlay.classList.add("open");
   finaleOverlay.setAttribute("aria-hidden", "false");
 
-  // Reiniciar animación del flash
   const flash = finaleOverlay.querySelector(".finale-flash");
   flash.style.animation = "none";
   void flash.offsetWidth;
