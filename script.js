@@ -4,11 +4,14 @@
 // =========================================================
 
 const usuarios = {
+
+  //MARIANA 
+
   mariana: {
     nombre: "Mariana",
-    keyword: "mariana123",
+    keyword: "diamante",
     badge: "Una persona especial",
-    color: "#e8a6c8",
+    color: "#f9a8d4",
     message: "Gracias por los momentos compartidos, por las sonrisas y por formar parte de este año. Hay personas que hacen que los días sean mucho más especiales, y tú eres una de ellas.",
     favorites: [
       "Motos Krypton FI",
@@ -17,15 +20,14 @@ const usuarios = {
       "La plata (¡Ruiz! JAJAJAJ)",
       "La salchipapa",
       "Las salidas inesperadas",
-      "Tu compañía"
+      "la compañía"
     ],
     gallery: [
-      "images/recuerdo1.jpeg",
       "images/recuerdo2.jpeg",
       "images/recuerdo3.jpeg"
     ],
-    finalPhoto: "images/recuerdo1.jpeg",
-    finalMessage: "Gracias por cada momento compartido, Mariana. Espero que este nuevo año te traiga muchas alegrías, oportunidades y motivos para sonreír. Que nunca te falten personas que valoren lo especial que eres.",
+    finalPhoto: "images/recuerdo2.jpeg",
+    finalMessage: "Gracias por cada momento compartido, Mariana. Espero que este nuevo año te traiga muchas alegrías, oportunidades y motivos para sonreír. Que nunca te falten personas que valoren lo especial que eres. Vamos por esa Nmax!-ÑAÑIS",
     models: [
       "models/aguardiente_antioqueno_model.glb",
       "models/make-up_palette.glb",
@@ -33,31 +35,40 @@ const usuarios = {
       "models/money_stacks.glb"
     ]
   },
+  //kevincito 
 
   kevin_leyva: {
     nombre: "Kevin Leyva",
-    keyword: "leyva123",
+    keyword: "batman",
     badge: "Un gran compañero",
-    color: "#111111",
+    color: "#facc15",
     message: "Gracias por las experiencias, las conversaciones y los buenos momentos de este año. Cada persona deja algo en nuestra historia, y me alegra que hayas formado parte de la mía.",
     favorites: [
       "Dragon Ball viejo",
       "El reggaetón",
       "Anuel",
       "Cosculluela",
-      "Las Jordan (en 3D)",
+      "Las Jordan",
       "Hacer música",
       "Las motos"
     ],
     gallery: [
       "images/recuerdo1.jpeg",
-      "images/recuerdo2.jpeg",
+      "images/recuerdo4.jpeg",
+      "images/recuerdo6.jpeg",
+      "images/recuerdo7.jpeg",
+      "images/video1.mp4",
+      "images/video2.mp4",
+      "images/video5.mp4",
+      "images/video7.mp4",
       "images/recuerdo3.jpeg"
     ],
-    finalPhoto: "images/recuerdo2.jpeg",
-    finalMessage: "Kevin, gracias por hacer parte de este año. Que el 2027 llegue con nuevos proyectos, éxitos, aprendizajes y muchas experiencias buenas para recordar.",
+    finalPhoto: "images/KLK.jpeg",
+    
+    finalMessage: "Kevin, gracias por hacer parte de este año. Que el 2027 llegue con nuevos proyectos, éxitos, aprendizajes y muchas experiencias buenas para recordar.-ÑAÑEL",
     models: [
       "models/batman.glb",
+      "models/son_goku_and_kintoun_nimbus.glb",
       "models/2026_yamaha_yz450f.glb",
       "models/kawasaki_kx_1991.glb",
       "models/yamaha_dt_125_repainted.glb",
@@ -65,11 +76,13 @@ const usuarios = {
     ]
   },
 
+  //KEVIN MUÑOZ
+
   kevin: {
     nombre: "Kevin",
-    keyword: "kevin123",
+    keyword: "j alvarez",
     badge: "Un recuerdo importante",
-    color: "#111111",
+    color: "#ffffff",
     message: "Este año estuvo lleno de momentos diferentes, y algunos de ellos fueron mejores gracias a personas como tú. Gracias por tu compañía y por cada recuerdo que queda.",
     favorites: [
       "Dragon Ball viejo",
@@ -81,12 +94,17 @@ const usuarios = {
       "Los carros"
     ],
     gallery: [
-      "images/recuerdo1.jpeg",
-      "images/recuerdo2.jpeg",
+      "images/recuerdo5.jpeg",
+      "images/KLK3.jpeg",
+      "images/video9.mp4",
+      "images/video4.mp4",
+      "images/video6.mp4",
+      "images/video4.mp4",
+      "images/video8.mp4",
       "images/recuerdo3.jpeg"
     ],
-    finalPhoto: "images/recuerdo3.jpeg",
-    finalMessage: "Gracias, Kevin, por ser parte de este 2026. Te deseo un nuevo año lleno de oportunidades, buenos momentos y metas cumplidas.",
+    finalPhoto: "images/KLK2.jpeg",
+    finalMessage: "Gracias, Kevin, por ser parte de este 2026. Te deseo un nuevo año lleno de oportunidades, buenos momentos y metas cumplidas.-Danielosqui",
     models: [
       "models/son_goku_and_kintoun_nimbus.glb",
       "models/yamaha_dt_125_repainted.glb",
@@ -96,9 +114,9 @@ const usuarios = {
 
   michell: {
     nombre: "Michell",
-    keyword: "michell123",
+    keyword: "queso",
     badge: "Alguien inolvidable",
-    color: "#111111",
+    color: "#c4b5fd",
     message: "Hay personas que llegan y hacen que ciertos momentos se conviertan en recuerdos especiales. Gracias por tu forma de ser, por las sonrisas y por cada instante que hizo parte de este año.",
     favorites: [
       "El queso",
@@ -110,12 +128,12 @@ const usuarios = {
       "Los recuerdos compartidos"
     ],
     gallery: [
-      "images/recuerdo1.jpeg",
       "images/recuerdo2.jpeg",
+      "images/video5.mp4",
       "images/recuerdo3.jpeg"
     ],
     finalPhoto: "images/recuerdo1.jpeg",
-    finalMessage: "Michell, gracias por formar parte de este año y por esos momentos que merecen quedarse en la memoria. Espero que el 2027 esté lleno de cosas bonitas para ti.",
+    finalMessage: "Michell, gracias por formar parte de este año y por esos momentos que merecen quedarse en la memoria. Espero que el 2027 esté lleno de cosas bonitas para ti.-ÑAÑEL",
     models: [
       "models/queso.glb",
       "models/aguardiente_antioqueno_model.glb",
@@ -126,9 +144,9 @@ const usuarios = {
 
   sofia: {
     nombre: "Sofía",
-    keyword: "sofia123",
+    keyword: "estrella",
     badge: "Una nueva historia",
-    color: "#111111",
+    color: "#fb7185",
     message: "Gracias por ser parte de este año y por aportar momentos que vale la pena recordar. Espero que este pequeño espacio te saque una sonrisa y te recuerde lo valiosa que es tu presencia.",
     favorites: [
       "Ir al gimnasio",
@@ -148,16 +166,16 @@ const usuarios = {
       "Los momentos especiales"
     ],
     gallery: [
-      "images/recuerdo1.jpeg",
-      "images/recuerdo2.jpeg",
-      "images/recuerdo3.jpeg"
+      "images/sofiaR1.jpeg",
+      "images/sofiaR2.jpeg",
+      "images/sofiaV2.mp4",
+      "images/sofiaR3.jpeg"
     ],
-    finalPhoto: "images/recuerdo2.jpeg",
-    finalMessage: "Sofía, gracias por formar parte de este 2026. Que el nuevo año te regale experiencias bonitas, nuevas oportunidades y muchos motivos para estar feliz.",
+    finalPhoto: "images/sofiaV1.mp4",
+    finalMessage: "Sofía, gracias por formar parte de este 2026. Que el nuevo año te regale experiencias bonitas, nuevas oportunidades y muchos motivos para estar feliz.-Dani",
     models: [
       "models/make-up_palette.glb",
-      "models/money_stacks.glb",
-      "models/queso.glb"
+      "models/money_stacks.glb"
     ]
   }
 };
@@ -222,8 +240,21 @@ const finaleCloseBtn = $("#finale-close-btn");
 
 let usuarioActual = null;
 let cameraStream = null;
+let camaraFrontal = true;
 let capturedPhoto = null;
 let transitionTimers = [];
+let countdownTimers = [];
+
+const flipBtn = document.createElement("button");
+flipBtn.type = "button";
+flipBtn.className = "btn-camera";
+flipBtn.textContent = "🔄 Voltear cámara";
+flipBtn.hidden = true;
+document.querySelector(".camera-actions").appendChild(flipBtn);
+flipBtn.addEventListener("click", () => {
+  camaraFrontal = !camaraFrontal;
+  startCamera();
+});
 
 let modelosActuales = [];
 let modeloIndex = 0;
@@ -235,9 +266,50 @@ let carouselTargetAngle = 0;
 let carouselAutoRotate = true;
 let carouselRAF = null;
 let carouselDragging = false;
+let carouselMoved = false;
 let carouselLastX = 0;
+let carouselStartX = 0;
 let carouselRadius = 320;
 let carouselResumeT = null;
+
+// =========================================================
+// FOTOS Y VIDEOS
+// =========================================================
+const esVideo = (src) => /\.(mp4|webm|mov)$/i.test(src);
+
+function crearMiniatura(src, alt) {
+  const el = document.createElement(esVideo(src) ? "video" : "img");
+  if (esVideo(src)) {
+    el.muted = true;
+    el.playsInline = true;
+    el.preload = "metadata";
+    el.src = src + "#t=0.1";
+    el.setAttribute("aria-label", alt);
+  } else {
+    el.src = src;
+    el.alt = alt;
+    el.loading = "lazy";
+    el.draggable = false;
+  }
+  return el;
+}
+
+function ponerFinal(src) {
+  const img = $("#final-photo");
+  let video = $("#final-video");
+  if (!video) {
+    video = document.createElement("video");
+    video.id = "final-video";
+    video.controls = video.playsInline = true;
+    video.preload = "metadata";
+    img.after(video);
+  }
+  const es = esVideo(src);
+  img.hidden = es;
+  video.hidden = !es;
+  if (es) { video.src = src + "#t=0.1"; img.removeAttribute("src"); }
+  else { video.pause(); video.removeAttribute("src"); img.src = src; }
+}
 
 // =========================================================
 // COLOR PERSONALIZADO
@@ -406,6 +478,7 @@ function cargarPerfil(data) {
   capturedPhoto = null;
 
   setAccent(data.color);
+  document.body.classList.toggle("tema-bn", data.color === "#ffffff");
 
   $("#user-badge").textContent = data.badge;
   $("#user-title").textContent = `¡Qué bueno tenerte aquí, ${data.nombre}!`;
@@ -445,23 +518,18 @@ function cargarPerfil(data) {
     item.style.animationDelay = `${index * 90}ms`;
     item.setAttribute("aria-label", `Ampliar recuerdo ${index + 1}`);
 
-    const img = document.createElement("img");
-    img.src = imgUrl;
-    img.alt = `Recuerdo ${index + 1} de ${data.nombre}`;
-    img.loading = "lazy";
+    const alt = `Recuerdo ${index + 1} de ${data.nombre}`;
+    const media = crearMiniatura(imgUrl, alt);
+    media.addEventListener("error", () => item.classList.add("image-error"));
+    if (esVideo(imgUrl)) item.classList.add("es-video");
 
-    img.addEventListener("error", () => {
-      img.alt = "No se pudo cargar esta fotografía";
-      item.classList.add("image-error");
-    });
-
-    item.appendChild(img);
-    item.addEventListener("click", () => abrirLightbox(imgUrl, img.alt));
+    item.appendChild(media);
+    item.addEventListener("click", () => abrirLightbox(imgUrl, alt));
     galleryGrid.appendChild(item);
   });
 
   // PANTALLA FINAL
-  $("#final-photo").src = data.finalPhoto;
+  ponerFinal(data.finalPhoto);
   $("#final-photo").alt = `Fotografía de recuerdo para ${data.nombre}`;
   $("#final-title").textContent = `¡Gracias por este 2026, ${data.nombre}!`;
   $("#final-message").textContent = data.finalMessage;
@@ -510,6 +578,7 @@ yearBtn.addEventListener("click", () => {
 
   yearBtn.disabled = true;
   yearBtn.classList.add("sliding");
+  lanzarConfeti(yearBtn);
 
   transitionTimers.push(setTimeout(() => {
     flashOverlay.classList.remove("flash-active");
@@ -535,6 +604,8 @@ yearBtn.addEventListener("click", () => {
 function volverAlPerfil() {
   clearTransitionTimers();
   stopCamera();
+  resetCameraUI();
+  $("#final-video")?.pause();
   flashOverlay.classList.remove("flash-active");
 
   yearBtn.classList.remove("sliding");
@@ -550,9 +621,21 @@ function volverAlPerfil() {
 // VISOR DE FOTOGRAFÍAS
 // =========================================================
 
+const lightboxVideo = document.createElement("video");
+lightboxVideo.controls = lightboxVideo.playsInline = true;
+lightboxImg.after(lightboxVideo);
+
 function abrirLightbox(url, alt = "Fotografía ampliada") {
-  lightboxImg.src = url;
-  lightboxImg.alt = alt;
+  const es = esVideo(url);
+  lightboxImg.hidden = es;
+  lightboxVideo.hidden = !es;
+  if (es) {
+    lightboxVideo.src = url;
+    lightboxVideo.play().catch(() => {});
+  } else {
+    lightboxImg.src = url;
+    lightboxImg.alt = alt;
+  }
   lightbox.classList.add("open");
   document.body.style.overflow = "hidden";
   $(".lightbox-close").focus();
@@ -561,7 +644,9 @@ function abrirLightbox(url, alt = "Fotografía ampliada") {
 function cerrarLightbox() {
   lightbox.classList.remove("open");
   lightboxImg.src = "";
-  document.body.style.overflow = "";
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute("src");
+  document.body.style.overflow = newyearScene.classList.contains("open") ? "hidden" : "";
 }
 
 lightbox.addEventListener("click", (event) => {
@@ -570,6 +655,7 @@ lightbox.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && lightbox.classList.contains("open")) {
+    event.stopImmediatePropagation();
     cerrarLightbox();
   }
 });
@@ -592,13 +678,15 @@ async function startCamera() {
     cameraStream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
-        facingMode: "user",
-        width: { ideal: 1920 },
-        height: { ideal: 1080 }
+        facingMode: { ideal: camaraFrontal ? "user" : "environment" },
+        width: { ideal: 2560 },
+        height: { ideal: 1440 }
       }
     });
 
     cameraVideo.srcObject = cameraStream;
+    cameraVideo.classList.toggle("trasera", !camaraFrontal);
+    flipBtn.hidden = false;
 
     cameraVideo.classList.add("active");
     cameraPreview.classList.remove("active");
@@ -653,7 +741,6 @@ function calcularCropCover(videoW, videoH, frameW, frameH) {
   return { sx, sy, sw, sh };
 }
 
-let countdownTimers = [];
 
 function clearCountdownTimers() {
   countdownTimers.forEach(t => clearTimeout(t));
@@ -669,6 +756,7 @@ function capturePhoto() {
 
   capturePhotoBtn.disabled = true;
   startCameraBtn.disabled = true;
+  flipBtn.disabled = true;
   retakePhotoBtn.hidden = true;
   usePhotoBtn.hidden = true;
 
@@ -719,8 +807,10 @@ function realmenteCapturar() {
   ctx.imageSmoothingQuality = "high";
 
   ctx.save();
-  ctx.translate(cameraCanvas.width, 0);
-  ctx.scale(-1, 1);
+  if (camaraFrontal) {
+    ctx.translate(cameraCanvas.width, 0);
+    ctx.scale(-1, 1);
+  }
 
   ctx.drawImage(
     cameraVideo,
@@ -738,6 +828,8 @@ function realmenteCapturar() {
   cameraPlaceholder.classList.add("hidden");
 
   stopCameraTracksOnly();
+  flipBtn.hidden = true;
+  flipBtn.disabled = false;
 
   capturePhotoBtn.disabled = true;
   startCameraBtn.disabled = false;
@@ -765,6 +857,10 @@ function stopCameraTracksOnly() {
 }
 
 function stopCamera() {
+  clearCountdownTimers();
+  cameraCountdown.classList.remove("active");
+  flipBtn.hidden = true;
+  flipBtn.disabled = false;
   stopCameraTracksOnly();
   if (cameraVideo) cameraVideo.classList.remove("active");
 }
@@ -806,7 +902,7 @@ function useCapturedPhoto() {
     return;
   }
 
-  $("#final-photo").src = capturedPhoto;
+  ponerFinal(capturedPhoto);
   $("#final-photo").alt =
     `Fotografía tomada con ${usuarioActual ? usuarioActual.nombre : "tu acompañante"}`;
 
@@ -823,11 +919,19 @@ function useCapturedPhoto() {
 // DESCARGAR FOTO
 // =========================================================
 
-downloadPhotoBtn.addEventListener("click", () => {
+downloadPhotoBtn.addEventListener("click", async () => {
   const src = $("#final-photo").src;
   if (!src) return;
 
   const nombre = usuarioActual ? usuarioActual.nombre : "recuerdo";
+  if (navigator.canShare) {
+    const blob = await (await fetch(src)).blob();
+    const file = new File([blob], `recuerdo_2026.jpg`, { type: "image/jpeg" });
+    if (navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+  }
   const link = document.createElement("a");
   link.href = src;
   link.download = `recuerdo_2026_${nombre.toLowerCase().replace(/\s+/g, "_")}.jpg`;
@@ -895,13 +999,8 @@ function buildCarousel() {
     el.style.transform =
       `rotateY(${index * (360 / total)}deg) translateZ(${carouselRadius}px)`;
 
-    const img = document.createElement("img");
-    img.src = item.src;
-    img.alt = item.label;
-    img.loading = "lazy";
-    img.draggable = false;
-
-    el.appendChild(img);
+    el.appendChild(crearMiniatura(item.src, item.label));
+    if (esVideo(item.src)) el.classList.add("es-video");
 
     const label = document.createElement("span");
     label.className = "item-label";
@@ -917,6 +1016,7 @@ function buildCarousel() {
 
     el.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (carouselMoved) return;
       if (item.isCamera) {
         abrirPresentacionFinal();
       } else {
@@ -986,7 +1086,8 @@ carouselStage.addEventListener("pointerdown", (e) => {
   carouselDragging = true;
   carouselLastX = e.clientX;
   carouselAutoRotate = false;
-  carouselStage.setPointerCapture(e.pointerId);
+  carouselMoved = false;
+  carouselStartX = e.clientX;
 });
 
 carouselStage.addEventListener("pointermove", (e) => {
@@ -994,6 +1095,10 @@ carouselStage.addEventListener("pointermove", (e) => {
   const dx = e.clientX - carouselLastX;
   carouselLastX = e.clientX;
   carouselTargetAngle += dx * 0.4;
+  if (!carouselMoved && Math.abs(e.clientX - carouselStartX) > 8) {
+    carouselMoved = true;
+    carouselStage.setPointerCapture(e.pointerId);
+  }
 });
 
 carouselStage.addEventListener("pointerup", () => {
@@ -1130,6 +1235,8 @@ function logout() {
   errorMsg.textContent = "";
 
   setAccent("#a78bfa");
+  document.body.classList.remove("tema-bn");
+  $("#final-video")?.pause();
 
   profileScreen.style.display = "none";
   screen2027.style.display = "none";
@@ -1193,3 +1300,21 @@ window.cerrarLightbox = cerrarLightbox;
     stage.style.transform = "perspective(1000px) rotateY(0) rotateX(0)";
   });
 })();
+
+function lanzarConfeti(origen) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = origen.getBoundingClientRect();
+  const colores = ["var(--accent)", "#fff", "#facc15", "#f9a8d4"];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement("i");
+    p.className = "confeti";
+    p.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${colores[i % 4]}`;
+    document.body.appendChild(p);
+    const x = (Math.random() - 0.5) * 320, y = -80 - Math.random() * 220;
+    p.animate([
+      { transform: "translate(0,0) rotate(0)", opacity: 1 },
+      { transform: `translate(${x}px,${y}px) rotate(360deg)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(${x * 1.2}px,${y + 180}px) rotate(720deg)`, opacity: 0 }
+    ], { duration: 1300, easing: "ease-out" }).onfinish = () => p.remove();
+  }
+}
